@@ -1,0 +1,499 @@
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .location-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 540px;
+        padding: 0 15px;
+    }
+    
+    /* Mobile Menu */
+    nav ul {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(0, 0, 0, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 50px;
+        transition: left 0.3s ease;
+        z-index: 999;
+    }
+    
+    nav ul.active {
+        left: 0;
+    }
+    
+    nav ul li {
+        margin: 15px 0;
+    }
+    
+    .nav-link {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+    }
+    
+    .mobile-menu {
+        display: block;
+        z-index: 1000;
+    }
+    
+    /* Hero Section */
+    .hero {
+        padding: 80px 0 30px;
+        min-height: 100vh;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+    
+    /* Sections */
+    .section {
+        padding: 60px 0;
+    }
+    
+    .section-title {
+        margin-bottom: 40px;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    /* Services Grid - 2 por linha */
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .service-img {
+        height: 150px;
+    }
+    
+    .service-content {
+        padding: 15px;
+    }
+    
+    .service-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    /* Barbers Grid - 1 por linha */
+    .barbers-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .barber-img {
+        height: 200px;
+    }
+    
+    /* Instagram Feed - 2 por linha */
+    .instagram-feed {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .instagram-post {
+        height: 180px;
+    }
+    
+    /* Booking Section */
+    .booking-content {
+        padding: 30px 20px;
+    }
+    
+    .contact-info-simple .contact-item {
+        justify-content: flex-start;
+        display: flex;
+    }
+    
+    /* Location Section */
+    .static-map-simple {
+        height: 250px;
+    }
+    
+    .location-actions {
+        flex-direction: column;
+        display: flex;
+    }
+    
+    .location-actions .btn {
+        min-width: auto;
+    }
+        .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-section ul li {
+        text-align: center;
+    }
+    
+    /* Contact Items */
+    .contact-info-simple .contact-item {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        display: flex;
+        text-align: left;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .logo-text {
+        font-size: 20px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title p {
+        font-size: 0.9rem;
+    }
+    
+    /* Services Grid - 1 por linha em mobile muito pequeno */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-content,
+    .barber-content {
+        padding: 15px;
+    }
+    
+    .service-content h3,
+    .barber-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .service-content p,
+    .barber-content p {
+        font-size: 0.85rem;
+    }
+    
+    .price {
+        font-size: 1.1rem;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    
+    /* Instagram Feed - 1 por linha */
+    .instagram-feed {
+        grid-template-columns: 1fr;
+    }
+    
+    .instagram-post {
+        height: 250px;
+    }
+    
+    .booking-content {
+        padding: 20px 15px;
+    }
+    
+    .btn-large {
+        padding: 14px 25px;
+        font-size: 1rem;
+    }
+    
+    .static-map-simple {
+        height: 200px;
+    }
+    
+    .footer {
+        padding: 40px 0 20px;
+    }
+    
+    .footer-content {
+        gap: 20px;
+    }
+    
+    .footer-section h3,
+    .footer-section h4 {
+        font-size: 1.1rem;
+    }
+    
+    .scroll-indicator {
+        bottom: 20px;
+    }
+    
+    .scroll-line {
+        height: 30px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-buttons {
+        gap: 15px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+    
+    .service-card,
+    .barber-card {
+        margin: 0 5px;
+    }
+    
+    .section {
+        padding: 40px 0;
+    }
+}
+
+/* iOS Specific Fixes */
+@supports (-webkit-touch-callout: none) {
+    .hero {
+        background-attachment: scroll;
+        min-height: -webkit-fill-available;
+    }
+    
+    .parallax {
+        background-attachment: scroll;
+    }
+    
+    /* Fix for iOS viewport height */
+    .hero {
+        height: 100vh;
+        height: -webkit-fill-available;
+    }
+    
+    /* Fix for sticky hover on iOS */
+    @media (hover: none) and (pointer: coarse) {
+        .service-card:hover,
+        .barber-card:hover,
+        .instagram-post:hover {
+            transform: none;
+        }
+        
+        .btn:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .nav-link::after {
+            display: none;
+        }
+    }
+}
+
+/* Android Specific Fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+    .header {
+        backdrop-filter: none;
+        background: rgba(0, 0, 0, 0.98);
+    }
+    
+    nav ul.active {
+        backdrop-filter: none;
+        background: rgba(0, 0, 0, 0.98);
+    }
+    
+    /* Fix for Android Chrome address bar */
+    .hero {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .service-card:hover,
+    .barber-card:hover,
+    .instagram-post:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+    }
+    
+    .nav-link:hover::after {
+        width: 0;
+    }
+    
+    /* Improve touch targets */
+    .nav-link {
+        padding: 10px 15px;
+    }
+    
+    .btn {
+        min-height: 44px;
+    }
+    
+    .price-btn {
+        min-height: 36px;
+        min-width: 80px;
+    }
+}
+
+/* High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo-img {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    
+    .service-card,
+    .barber-card {
+        transition: none;
+    }
+    
+    .service-card:hover,
+    .barber-card:hover {
+        transform: none;
+    }
+    
+    .btn::before {
+        display: none;
+    }
+}
+
+/* Landscape Orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: 120px 0 50px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+    
+    .hero p {
+        margin-bottom: 25px;
+        font-size: 0.9rem;
+    }
+    
+    .hero-buttons {
+        margin-bottom: 30px;
+    }
+    
+    .scroll-indicator {
+        display: none;
+    }
+    
+    .service-img {
+        height: 120px;
+    }
+    
+    .barber-img {
+        height: 150px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 8px;
+    }
+    
+    .logo-text {
+        font-size: 18px;
+    }
+    
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .service-content,
+    .barber-content {
+        padding: 12px;
+    }
+    
+    .booking-content {
+        padding: 15px 10px;
+    }
+}

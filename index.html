@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>777 Barber House - Barbearia Premium</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Corretivo */
+        .image-fallback {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #333, #555);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+        
+        /* Serviços em grid responsivo */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+        
+        .service-card {
+            background: linear-gradient(145deg, #1a1a1a, #222222);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .service-img {
+            height: 180px;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            position: relative;
+        }
+        
+        .service-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+            line-height: 1.3;
+        }
+        
+        .service-content p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            flex: 1;
+        }
+        
+        .price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        /* Barbeiros corrigidos */
+        .barbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .barber-card {
+            background: linear-gradient(145deg, #1a1a1a, #222222);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .barber-img {
+            height: 220px;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            position: relative;
+        }
+        
+        .barber-content {
+            padding: 20px 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .barber-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .barber-content p {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .experience {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Instagram melhorado */
+        .instagram-feed {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        
+        .instagram-post {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-post:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Booking section melhorada */
+        .booking-simple {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .booking-content {
+            background: linear-gradient(145deg, #1a1a1a, #222222);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .contact-info-simple {
+            margin: 30px 0;
+        }
+        
+        .contact-info-simple .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            gap: 15px;
+            padding: 10px 0;
+        }
+        
+        .contact-info-simple .contact-item i {
+            color: var(--secondary);
+            width: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+        
+        .booking-note {
+            margin-top: 15px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        /* Mapa corrigido */
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .location-map-simple {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--secondary);
+        }
+        
+        .static-map-simple {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .map-image-simple {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .map-marker-simple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            color: var(--secondary);
+            font-size: 3rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        .map-fallback {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 20px;
+        }
+        
+        .map-fallback i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Melhorias de texto */
+        .section-title p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+        
+        .location-info-simple p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsividade melhorada */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .barbers-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .instagram-feed {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .static-map-simple {
+                height: 250px;
+            }
+            
+            .booking-content {
+                padding: 30px 20px;
+            }
+            
+            .service-img {
+                height: 150px;
+            }
+            
+            .barber-img {
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .instagram-feed {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-content,
+            .barber-content {
+                padding: 15px;
+            }
+        }
+        
+        /* Animações suaves */
+        .service-card:hover,
+        .barber-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="scissors-animation">
+                <i class="fas fa-cut"></i>
+            </div>
+            <p>CARREGANDO...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="container header-container">
+        <div class="logo">
+            <a href="/" class="logo-link">
+                <img src="images/logo.png" alt="777 Barber House" class="logo-image">
+            </a>
+        </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Início</a></li>
+                    <li><a href="#services" class="nav-link">Serviços</a></li>
+                    <li><a href="#barbers" class="nav-link">Barbeiros</a></li>
+                    <li><a href="#gallery" class="nav-link">Galeria</a></li>
+                    <li><a href="#booking" class="nav-link">Agendamento</a></li>
+                    <li><a href="#location" class="nav-link">Localização</a></li>
+                </ul>
+                <div class="mobile-menu" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container hero-content">
+            <h1>ESTILO E <span>PRECISÃO</span></h1>
+            <p>Na 777 Barber House, oferecemos cortes de cabelo e barba premium em um ambiente exclusivo e sofisticado no coração de Braga.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary" id="hero-booking-btn">
+                    <span>Agendar Horário</span>
+                    <i class="fas fa-calendar-alt"></i>
+                </a>
+                <a href="#services" class="btn btn-secondary" id="view-services-btn">
+                    <span>Ver Serviços</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Scroll</span>
+            </div>
+        </div>
+    </section>
+
+  <!-- Services Section - VERSÃO CORRIGIDA COM IMG -->
+<section class="section services-section" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nossos Serviços</h2>
+            <p>Descubra nossa gama completa de serviços profissionais para cuidar do seu visual</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Serviço 1 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/corte-cabelo.jpg" alt="Corte de Cabelo" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Corte de Cabelo</div>
+                </div>
+                <div class="service-content">
+                    <h3>Corte de Cabelo</h3>
+                    <p>Corte profissional com técnicas modernas e acabamento impecável para um visual renovado.</p>
+                    <div class="price">
+                        EUR 13,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Serviço 2 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/barba.jpg" alt="Barba" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Barba</div>
+                </div>
+                <div class="service-content">
+                    <h3>Barba</h3>
+                    <p>Aparar, modelar e definir com produtos premium para um visual impecável e bem cuidado.</p>
+                    <div class="price">
+                        EUR 7,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Serviço 3 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/combo-completo.jpg" alt="Combo Completo" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Combo Completo</div>
+                </div>
+                <div class="service-content">
+                    <h3>Combo Completo</h3>
+                    <p>Corte + Barba + Sobrancelha. O pacote completo para o homem moderno e sofisticado.</p>
+                    <div class="price">
+                        EUR 23,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Serviço 4 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/limpeza-pele.jpg" alt="Limpeza de Pele" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Limpeza de Pele</div>
+                </div>
+                <div class="service-content">
+                    <h3>Mascara Black</h3>
+                    <p>Limpeza profunda facial com produtos específicos para pele masculina e cuidados especiais.</p>
+                    <div class="price">
+                        EUR 7,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Serviço 5 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/sobrancelha.jpg" alt="Sobrancelha" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Sobrancelha</div>
+                </div>
+                <div class="service-content">
+                    <h3>Sobrancelha</h3>
+                    <p>Design e modelagem profissional de sobrancelhas para valorizar seu olhar e expressão.</p>
+                    <div class="price">
+                        EUR 3,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Serviço 6 -->
+            <div class="service-card">
+                <div class="service-img-container">
+                    <img src="images/services/pigmentacao.jpg" alt="Pigmentação" class="service-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Pigmentação</div>
+                </div>
+                <div class="service-content">
+                    <h3>Pigmentação</h3>
+                    <p>Técnica avançada de micropigmentação para barba e sobrancelhas com resultados naturais.</p>
+                    <div class="price">
+                        EUR 7,00
+                        <button class="price-btn">Agendar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Barbers Section - VERSÃO CORRIGIDA COM IMG -->
+<section class="section barbers-section" id="barbers">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nossos Barbeiros</h2>
+            <p>Conheça nossa equipe de profissionais especializados e apaixonados por transformar visuais</p>
+        </div>
+        <div class="barbers-grid">
+            <!-- Barbeiro 1 -->
+            <div class="barber-card">
+                <div class="barber-img-container">
+                    <img src="images/barbers/jordan.jpg" alt="Jordan" class="barber-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                    <div class="image-fallback">Jordan</div>
+                </div>
+                <div class="barber-content">
+                    <div>
+                        <h3>Jordan</h3>
+                        <p>Especialista em Cortes Clássicos</p>
+                        <p class="experience">Experiência: 8 anos</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Barbeiro 2 -->
+            <div class="barber-card">
+                <div class="barber-img-container">
+                    <img src="images/barbers/pingo.jpg" alt="Ricardo Santos" class="barber-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="image-fallback">Pingo</div>
+                </div>
+                <div class="barber-content">
+                    <div>
+                        <h3>Pingo</h3>
+                        <p>Mestre em Estilos Modernos</p>
+                        <p class="experience">Experiência: 6 anos</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+           
+        </div>
+    </div>
+</section>
+
+    <!-- Instagram Section -->
+    <section class="section instagram-section" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nosso Instagram</h2>
+                <p>Acompanhe nossos trabalhos, novidades e inspire-se com nossos cortes</p>
+                <a href="https://www.instagram.com/777barberhouse/" class="instagram-link" target="_blank">
+                    <i class="fab fa-instagram"></i> @777barberhouse
+                </a>
+            </div>
+            <div class="instagram-feed">
+                <!-- Instagram posts... (mantenha o mesmo conteúdo) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Agende seu Horário</h2>
+                <p>Reserve seu horário de forma rápida, fácil e segura pelo nosso sistema online</p>
+            </div>
+            <div class="booking-simple">
+                <div class="booking-content">
+                    <div class="booking-info">
+                        <h3>Agendamento Online</h3>
+                        <p>Clique no botão abaixo para acessar nosso sistema de agendamento e reserve seu horário de forma prática e rápida. Escolha o serviço, data e horário que melhor se adequam à sua rotina.</p>
+                        
+                        <div class="contact-info-simple">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Rua do Raio 301, Loja 14, 4710-251 Braga</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+351 968 147 888</span>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Segunda a Sábado: 9h - 19h</span>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-action">
+                            <a href="#" class="btn btn-primary btn-large" id="main-booking-btn">
+                                <i class="fas fa-calendar-alt"></i>
+                                Agendar Horário Online
+                            </a>
+                            <p class="booking-note">Você será redirecionado para nosso sistema seguro de agendamentos. Processo rápido e intuitivo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section location-section" id="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossa Localização</h2>
+                <p>Venha nos visitar em nossa barbearia premium no coração do centro histórico de Braga</p>
+            </div>
+            <div class="location-simple">
+                <div class="location-content">
+                    <div class="location-map-simple">
+                        <div class="static-map-simple">
+                            <img src="images/mapa/mapa-braga.jpg" alt="Localização 777 Barber House em Braga" class="map-image-simple" onerror="this.style.display='none'; document.getElementById('map-fallback').style.display='block';">
+                            <div class="map-marker-simple">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div id="map-fallback" class="map-fallback" style="display: none;">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h4>777 Barber House</h4>
+                                <p>Rua do Raio 279</p>
+                                <p>4710-176 Braga, Portugal</p>
+                                <a href="https://maps.google.com/?q=Rua+do+Raio+279+Braga+Portugal" target="_blank" class="btn btn-primary" style="margin-top: 15px;">
+                                    Ver no Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="location-info-simple">
+                        <h3>Como Chegar</h3>
+                        <p>Estamos localizados na Rua do Raio, uma das ruas mais charmosas do centro histórico de Braga. De fácil acesso, com estacionamento público disponível nas redondezas e próximo aos principais pontos de interesse da cidade.</p>
+                        
+                        <div class="location-details-simple">
+                            <div class="detail-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Endereço Completo</strong>
+                                    <p>R. do Raio 301 Loja 14<br> 4710-251 Braga</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <strong>Horário de Funcionamento</strong>
+                                    <p>Segunda a Sexta: 10:00h - 20:00h<br>Sábado: 10:00h - 20:00h<br>Domingo: Fechado</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-parking"></i>
+                                <div>
+                                    <strong>Estacionamento</strong>
+                                    <p>Estacionamento público disponível nas redondezas. Zona com parquímetros.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="location-actions">
+                            <a href="https://www.google.com/maps/place/777+Barber+House/@41.5493816,-8.4232558,17z/data=!3m1!4b1!4m6!3m5!1s0xd24ffc59acd3417:0x3a5de553ad31d1a2!8m2!3d41.5493816!4d-8.4206809!16s%2Fg%2F11lf25pbhd?entry=ttu&g_ep=EgoyMDI1MTExNy4wIKXMDSoASAFQAw%3D%3D" 
+                               target="_blank" 
+                               class="btn btn-primary">
+                                <i class="fas fa-map-marked-alt"></i>
+                                Abrir no Google Maps
+                            </a>
+                            <a href="https://waze.com/ul?ll=41.55032,-8.42005&navigate=yes" 
+                               target="_blank" 
+                               class="btn btn-secondary">
+                                <i class="fab fa-waze"></i>
+                                Abrir no Waze
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>777 Barber House</h3>
+                    <p>Barbearia premium localizada no coração de Braga, oferecendo serviços de excelência com profissionais qualificados e ambiente sofisticado.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/777barberhouse/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#services">Serviços</a></li>
+                        <li><a href="#barbers">Barbeiros</a></li>
+                        <li><a href="#booking">Agendamento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua do Raio 301, Loja 14, Braga</li>
+                        <li><i class="fas fa-phone"></i> +351 968 147 888</li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Segunda a Sexta: 10:00h - 20:00h</li>
+                        <li>Sábado: 10:00h - 20:00h</li>
+                        <li>Domingo: Fechado</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 777 Barber House. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Simplificado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Site 777 Barber House carregado!');
+            
+            // Remove loading screen
+            setTimeout(function() {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+
+            // Navegação suave
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Botões de agendamento
+            const bookingButtons = document.querySelectorAll('#hero-booking-btn, #booking-section-btn, .price-btn, #main-booking-btn');
+            bookingButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const bookingUrl = 'https://sites.appbarber.com.br/agendamento/777barberhousel-nt2w';
+                    window.open(bookingUrl, '_blank');
+                });
+            });
+
+            // Menu mobile
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (mobileMenu && navMenu) {
+                mobileMenu.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    this.innerHTML = navMenu.classList.contains('active') ? 
+                        '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+                });
+            }
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Verificação de imagens
+            setTimeout(function() {
+                // Verifica mapa
+                const mapImage = document.querySelector('.map-image-simple');
+                if (mapImage && !mapImage.complete) {
+                    document.getElementById('map-fallback').style.display = 'block';
+                }
+
+                // Verifica outras imagens
+                const images = document.querySelectorAll('img, [style*="background-image"]');
+                images.forEach(element => {
+                    if (element.tagName === 'IMG') {
+                        element.onerror = function() {
+                            console.warn('Imagem não carregada:', this.src);
+                        };
+                    }
+                });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
